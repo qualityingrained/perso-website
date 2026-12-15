@@ -1002,32 +1002,162 @@ nav.open .nav-drawer {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--primary);
-  background: transparent;
+  color: var(--on-primary);
+  background: var(--primary);
   padding: 0.875rem 1rem;
   display: flex;
   align-items: center;
-  outline: 1px solid rgba(216, 194, 190, 0.3);
-  outline-offset: -1px;
+  outline: 2px solid var(--surface-container-low);
+  outline-offset: -2px;
+}
+
+.about-tag.muted {
+  color: var(--on-surface);
+  background: rgba(216, 194, 190, 0.45);
+  font-weight: 500;
 }
 
 .about-tag-empty {
   color: transparent;
+  background: rgba(173, 44, 0, 0.10);
 }
 
-.about-tag.muted {
-  color: var(--on-surface-variant);
-  font-weight: 500;
+.about-tag-empty:nth-child(5) { background: rgba(173, 44, 0, 0.22); }
+.about-tag-empty:nth-child(10) { background: rgba(28, 27, 27, 0.08); }
+.about-tag-empty:nth-child(12) { background: rgba(216, 57, 0, 0.35); }
+
+.about.founder {
+  background: var(--surface);
 }
 
-.about-tags-note {
-  font-family: var(--font-body);
+/* euRedact: mini redaction demo + scroll reveal */
+.redact-card {
+  margin-top: 2rem;
+  max-width: 30rem;
+  background: var(--surface-container-lowest);
+  border: 1px solid var(--on-surface);
+}
+
+.redact-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.375rem 0.375rem 0.375rem 1rem;
+  border-bottom: 1px solid var(--on-surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.6875rem;
-  font-style: italic;
   color: var(--on-surface-variant);
-  opacity: 0.6;
-  margin-top: 0.75rem;
 }
+
+.redact-head button {
+  min-height: 2.5rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--on-surface);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.redact-head button:hover {
+  background: var(--surface-container-high);
+}
+
+.redact-head button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.redact-body {
+  padding: 1.125rem 1rem;
+}
+
+.redact-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--on-surface);
+}
+
+.redact-body p {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  line-height: 2;
+  color: var(--on-surface);
+  margin-bottom: 0.625rem;
+}
+
+.redact-body p:last-child {
+  margin-bottom: 0;
+}
+
+.rt {
+  position: relative;
+  display: inline-block;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.rt::after {
+  content: attr(data-token);
+  position: absolute;
+  inset: -0.1em -0.3em;
+  display: flex;
+  align-items: center;
+  padding: 0 0.3em;
+  background: var(--on-surface);
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8em;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.redact-card.is-redacted .rt::after {
+  clip-path: inset(0);
+}
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0s);
+}
+
+.js [data-reveal].in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rt::after { transition: none; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+.founder-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.founder-links a {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+
 
 /* ── PHILOSOPHY ── */
 .philosophy {
@@ -1235,7 +1365,7 @@ nav.open .nav-drawer {
 
 .contact-cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 0;
 }
 
@@ -1474,6 +1604,7 @@ footer .section-inner {
   <div class="nav-drawer">
     <a href="#expertise" onclick="document.getElementById('mainNav').classList.remove('open')">Expertise</a>
     <a href="#about" onclick="document.getElementById('mainNav').classList.remove('open')">About</a>
+    <a href="#euredact" onclick="document.getElementById('mainNav').classList.remove('open')">euRedact</a>
     <a href="#philosophy" onclick="document.getElementById('mainNav').classList.remove('open')">Philosophy</a>
     <a href="#interests" onclick="document.getElementById('mainNav').classList.remove('open')">Interests</a>
     <a href="#contact" onclick="document.getElementById('mainNav').classList.remove('open')">Contact</a>
@@ -1667,13 +1798,43 @@ footer .section-inner {
         <span class="about-tag muted">Data Migration</span>
         <span class="about-tag about-tag-empty"></span>
       </div>
-      <p class="about-tags-note">An incomplete grid offers a chance to continue growing.</p>
     </div>
     <div class="about-right">
       <p>I'm Joren — a software quality professional with close to <span class="hl">15 years of experience</span> across industries and technologies. Pragmatic, team-oriented, and driven by a belief in <span class="hl">continuous iterative improvement</span>. I love acquiring new skills and finding ways to put them to work, both professionally and personally.</p>
       <p>My story starts long before my career did. As a kid I was always drawing plans and building things — convinced I'd become an architect. Then I discovered computers (read: computer games), taught myself to program, and never looked back. From that moment on, my future was in IT. That includes being the <span class="hl">family helpdesk</span>, obviously.</p>
       <p>Since entering the quality engineering domain I've managed test implementations across <span class="hl">ERP systems</span>, <span class="hl">embedded software</span>, <span class="hl">web and mobile platforms</span>, <span class="hl">APIs</span>, <span class="hl">databases</span>, and more. I've delivered manual testing, test automation, performance testing, reporting, tool implementations, crowd testing, test assessments, and data migration testing — always <span class="hl">adapting the approach to the context</span> rather than applying a one-size-fits-all framework.</p>
       <p>Today my focus has shifted to the frontier of <span class="hl">AI in the workplace</span>. I'm actively implementing AI-powered solutions that deliver <span class="hl">immediate, tangible business results</span> — from <span class="hl">bug clustering</span> and <span class="hl">AI-driven automation</span> to <span class="hl">LLM-driven reporting</span> and <span class="hl">automated knowledge extraction</span>. Not experiments for the sake of experimenting, but real tools in real workflows that measurably reduce cycle time, cut costs, and raise quality. I believe AI adoption should be driven by <span class="hl">outcomes, not hype</span>, and I bring that mindset to every team I work with.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EUREDACT -->
+<section class="about founder" id="euredact">
+  <div class="section-inner">
+    <div data-reveal>
+      <div class="section-label"><span class="label-pixel"></span> Founder</div>
+      <h2 class="about-heading">Building <span class="hl">euRedact</span></h2>
+      <div class="redact-card" id="redactCard" data-reveal style="--d:.2s">
+        <div class="redact-head">
+          <span>Sample document &middot; fictional data</span>
+          <button type="button" aria-pressed="false">Show original</button>
+        </div>
+        <div class="redact-body">
+          <div class="redact-title">Employment Contract</div>
+          <p>Hierbij bevestigen wij dat <span class="rt" data-token="[NAME]">Jan Peeters</span>&#8288;, wonende te <span class="rt" data-token="[ADDRESS]">Kerkstraat 12, Antwerpen</span>&#8288;, in dienst treedt als Software Engineer.</p>
+          <p>Het salaris wordt overgemaakt naar IBAN <span class="rt" data-token="[BANK_ACCOUNT]">BE68 5390 0754 7034</span>. Voor vragen: <span class="rt" data-token="[EMAIL]">jan.peeters@example.com</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="about-right">
+      <p data-reveal style="--d:.1s">I'm the founder of <span class="hl">euRedact BV</span>, an Antwerp-based company building <span class="hl">PII redaction for European data</span>. euRedact masks personal data in text before it reaches an LLM, a log, or a dataset.</p>
+      <p data-reveal style="--d:.2s">It started as an internal tool, born from writing the same PII regex for every country, project, and client. It grew into an SDK for <span class="hl">Python and Node.js</span>. <span class="hl">euRedact Core</span> is an open-source rules engine (Apache 2.0) covering 31 countries, so the detection patterns can be audited. <span class="hl">euRedact Cloud</span>, now in public beta, adds EU-hosted neural detection for what has no fixed format: names, addresses, and health information.</p>
+      <p data-reveal style="--d:.3s">In practice, it works in two layers. Structured identifiers such as IBANs and national IDs are masked <span class="hl">on your own machine</span> by a deterministic engine that validates checksums, so a random digit string isn't mistaken for a real ID, and rules mode makes no network calls at all. Only when you need names, addresses, or medical details does text go to the EU-hosted Cloud, which by default deletes it once the result is delivered. The same call works from Python and Node.js, and each detection reports its position, type, and source.</p>
+      <p data-reveal style="--d:.4s">The mission: make reliable PII detection available to <span class="hl">every European team</span> that handles personal data, from developers to integrators and software vendors, regardless of budget.</p>
+      <div class="founder-links" data-reveal style="--d:.6s">
+        <a href="https://euredact.dev">euredact.dev</a>
+        <a href="https://github.com/euRedact/euRedact">GitHub</a>
+      </div>
     </div>
   </div>
 </section>
@@ -1774,6 +1935,11 @@ footer .section-inner {
         <span>LinkedIn</span>
         <span class="link-label">jorenjanssens</span>
       </a>
+      <a href="https://euredact.dev" class="contact-link">
+        <div class="link-icon"></div>
+        <span>euRedact</span>
+        <span class="link-label">euredact.dev</span>
+      </a>
     </div>
   </div>
 </section>
@@ -1786,6 +1952,43 @@ footer .section-inner {
   </div>
 </footer>
 
+<script>
+(function () {
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('[data-reveal]');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.15 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  var card = document.getElementById('redactCard');
+  if (card) {
+    var btn = card.querySelector('button');
+    function sync() {
+      var on = card.classList.contains('is-redacted');
+      btn.textContent = on ? 'Show original' : 'Redact';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+    }
+    btn.addEventListener('click', function () { card.classList.toggle('is-redacted'); sync(); });
+    // Starts readable; redacts itself once when scrolled into view
+    var done = false;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en, ob) {
+        if (!done && en[0].isIntersecting) {
+          done = true; ob.disconnect();
+          setTimeout(function () { card.classList.add('is-redacted'); sync(); }, reduce ? 0 : 900);
+        }
+      }, { threshold: 0.6 }).observe(card);
+    } else { card.classList.add('is-redacted'); }
+    sync();
+    btn.textContent = 'Redact';
+  }
+})();
+</script>
 <script>
 function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 function pick(arr) { return arr[rand(0, arr.length - 1)]; }
